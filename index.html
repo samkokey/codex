@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redeem Code</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="redeem-card" aria-labelledby="redeem-title">
+        <div class="badge">Özel Teklif</div>
+        <h1 id="redeem-title">Redeem Code Girişi</h1>
+        <p class="subtitle">
+          Sana özel kodu gir, ödülünü anında aktive et.
+        </p>
+
+        <form id="redeem-form" novalidate>
+          <label for="redeem-code" class="input-label">Kod</label>
+          <div class="input-row">
+            <input
+              id="redeem-code"
+              name="redeem-code"
+              type="text"
+              maxlength="19"
+              inputmode="text"
+              autocomplete="off"
+              placeholder="XXXX-XXXX-XXXX"
+              aria-describedby="code-help code-feedback"
+              required
+            />
+            <button type="submit" id="redeem-button">Aktifleştir</button>
+          </div>
+          <p id="code-help" class="hint">Örnek format: SAVE-2026-PRO1</p>
+          <p id="code-feedback" class="feedback" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
