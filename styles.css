@@ -1,0 +1,158 @@
+:root {
+  --bg-1: #080d1a;
+  --bg-2: #131f3a;
+  --card-bg: rgba(12, 20, 40, 0.78);
+  --border: rgba(129, 156, 255, 0.35);
+  --text: #edf2ff;
+  --muted: #a4b2d8;
+  --accent: #6f8bff;
+  --accent-2: #56d0ff;
+  --success: #3ddc97;
+  --error: #ff6b88;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 10% 10%, #1f2e59, transparent 45%),
+    radial-gradient(circle at 90% 80%, #0b375f, transparent 42%),
+    linear-gradient(135deg, var(--bg-1), var(--bg-2));
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.page {
+  width: min(100%, 560px);
+}
+
+.redeem-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 32px;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(111, 139, 255, 0.26), rgba(86, 208, 255, 0.22));
+  border: 1px solid rgba(136, 162, 255, 0.5);
+  color: #dce6ff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+
+h1 {
+  margin: 16px 0 8px;
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.input-label {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+input {
+  width: 100%;
+  border: 1px solid rgba(148, 169, 255, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  border-radius: 14px;
+  outline: none;
+  padding: 14px 16px;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+  color: #7f90c4;
+}
+
+input:focus {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 4px rgba(86, 208, 255, 0.18);
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 0 18px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #081127;
+  background: linear-gradient(135deg, #82a0ff, #56d0ff);
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+button:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.hint {
+  margin: 10px 0 0;
+  color: #8f9dc6;
+  font-size: 0.9rem;
+}
+
+.feedback {
+  min-height: 1.5em;
+  margin-top: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.feedback.success {
+  color: var(--success);
+}
+
+.feedback.error {
+  color: var(--error);
+}
+
+@media (max-width: 560px) {
+  .redeem-card {
+    padding: 24px;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    min-height: 46px;
+  }
+}
