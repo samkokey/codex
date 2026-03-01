@@ -3,7 +3,7 @@
 Modern ve hızlı bir satıcı portalı:
 - Satıcılar TC No + şifre ile giriş yapar.
 - Her satıcı sadece kendi siparişlerini görür.
-- Alüminyum menfez ürünleri/ölçüleri listelenir.
+- Alüminyum menfez ürünleri/ölçüleri görselleriyle listelenir.
 - Satıcı toplu şekilde sipariş satırları ekleyerek sipariş oluşturur.
 
 ## Çalıştırma

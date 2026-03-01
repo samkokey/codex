@@ -3,6 +3,9 @@ const dashboard = document.getElementById('dashboard');
 const sellerName = document.getElementById('sellerName');
 const orderBody = document.getElementById('orderBody');
 const orderList = document.getElementById('orderList');
+const previewImage = document.getElementById('productPreviewImage');
+const previewTitle = document.getElementById('productPreviewTitle');
+const previewMeta = document.getElementById('productPreviewMeta');
 
 let products = [];
 
@@ -17,10 +20,29 @@ async function api(url, method = 'GET', body) {
   return data;
 }
 
+function updatePreview(product) {
+  if (!product) {
+    previewImage.src = '/images/placeholder.svg';
+    previewTitle.textContent = 'Ürün görseli';
+    previewMeta.textContent = 'Sipariş satırından ürün seçerek görsel ve varsayılan ölçüyü görün.';
+    return;
+  }
+
+  previewImage.src = product.image_path || '/images/placeholder.svg';
+  previewImage.alt = `${product.name} görseli`;
+  previewTitle.textContent = `${product.code} - ${product.name}`;
+  previewMeta.textContent = `Varsayılan ölçü: ${product.default_width} x ${product.default_height} mm`;
+}
+
 function createRow() {
   const tr = document.createElement('tr');
   tr.innerHTML = `
-    <td><select class="productSelect"></select></td>
+    <td>
+      <div class="product-cell">
+        <img class="thumbImage" src="/images/placeholder.svg" alt="Ürün görseli" />
+        <select class="productSelect"></select>
+      </div>
+    </td>
     <td><input type="number" class="widthInput" min="50" step="10" required /></td>
     <td><input type="number" class="heightInput" min="50" step="10" required /></td>
     <td><input type="number" class="qtyInput" min="1" value="1" required /></td>
@@ -29,6 +51,8 @@ function createRow() {
   `;
 
   const select = tr.querySelector('.productSelect');
+  const thumbImage = tr.querySelector('.thumbImage');
+
   products.forEach((p) => {
     const option = document.createElement('option');
     option.value = p.id;
@@ -36,17 +60,31 @@ function createRow() {
     select.appendChild(option);
   });
 
-  function syncSizes() {
+  function syncSizesAndVisuals() {
     const selected = products.find((p) => p.id === Number(select.value));
     if (!selected) return;
     tr.querySelector('.widthInput').value = selected.default_width;
     tr.querySelector('.heightInput').value = selected.default_height;
+    thumbImage.src = selected.image_path || '/images/placeholder.svg';
+    thumbImage.alt = `${selected.name} görseli`;
+    updatePreview(selected);
   }
 
-  select.addEventListener('change', syncSizes);
-  syncSizes();
+  select.addEventListener('change', syncSizesAndVisuals);
+  select.addEventListener('focus', syncSizesAndVisuals);
+  syncSizesAndVisuals();
 
-  tr.querySelector('.deleteBtn').addEventListener('click', () => tr.remove());
+  tr.querySelector('.deleteBtn').addEventListener('click', () => {
+    tr.remove();
+    const firstRowSelect = orderBody.querySelector('.productSelect');
+    if (firstRowSelect) {
+      const selected = products.find((p) => p.id === Number(firstRowSelect.value));
+      updatePreview(selected);
+    } else {
+      updatePreview(null);
+    }
+  });
+
   orderBody.appendChild(tr);
 }
 
@@ -118,6 +156,7 @@ document.getElementById('logoutBtn').addEventListener('click', async () => {
   await api('/api/logout', 'POST');
   dashboard.classList.add('hidden');
   loginCard.classList.remove('hidden');
+  updatePreview(null);
 });
 
 enterDashboard().catch(() => {});

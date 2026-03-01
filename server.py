@@ -23,6 +23,13 @@ def get_db():
     return conn
 
 
+def ensure_column(cur, table_name, column_name, ddl_sql):
+    columns = cur.execute(f"PRAGMA table_info({table_name})").fetchall()
+    existing = {row[1] for row in columns}
+    if column_name not in existing:
+        cur.execute(ddl_sql)
+
+
 def init_db():
     DB_DIR.mkdir(exist_ok=True)
     conn = get_db()
@@ -41,7 +48,8 @@ def init_db():
           code TEXT UNIQUE NOT NULL,
           name TEXT NOT NULL,
           default_width INTEGER NOT NULL,
-          default_height INTEGER NOT NULL
+          default_height INTEGER NOT NULL,
+          image_path TEXT NOT NULL DEFAULT '/images/placeholder.svg'
         );
 
         CREATE TABLE IF NOT EXISTS orders (
@@ -63,6 +71,13 @@ def init_db():
         """
     )
 
+    ensure_column(
+        cur,
+        "products",
+        "image_path",
+        "ALTER TABLE products ADD COLUMN image_path TEXT NOT NULL DEFAULT '/images/placeholder.svg'",
+    )
+
     seller_count = cur.execute("SELECT COUNT(*) FROM sellers").fetchone()[0]
     if seller_count == 0:
         cur.executemany(
@@ -77,15 +92,31 @@ def init_db():
     product_count = cur.execute("SELECT COUNT(*) FROM products").fetchone()[0]
     if product_count == 0:
         cur.executemany(
-            "INSERT INTO products (code, name, default_width, default_height) VALUES (?, ?, ?, ?)",
+            """
+            INSERT INTO products (code, name, default_width, default_height, image_path)
+            VALUES (?, ?, ?, ?, ?)
+            """,
             [
-                ("MNF-STD-01", "Standart Alüminyum Menfez", 300, 150),
-                ("MNF-LNR-02", "Lineer Alüminyum Menfez", 500, 100),
-                ("MNF-KRS-03", "Kare Alüminyum Menfez", 400, 400),
-                ("MNF-YNL-04", "Yönlendirilebilir Menfez", 600, 200),
-                ("MNF-DRV-05", "Dekoratif Menfez", 450, 180),
+                ("MNF-STD-01", "Standart Alüminyum Menfez", 300, 150, "/images/standart-menfez.svg"),
+                ("MNF-LNR-02", "Lineer Alüminyum Menfez", 500, 100, "/images/lineer-menfez.svg"),
+                ("MNF-KRS-03", "Kare Alüminyum Menfez", 400, 400, "/images/kare-menfez.svg"),
+                ("MNF-YNL-04", "Yönlendirilebilir Menfez", 600, 200, "/images/yonlendirilebilir-menfez.svg"),
+                ("MNF-DRV-05", "Dekoratif Menfez", 450, 180, "/images/dekoratif-menfez.svg"),
             ],
         )
+    else:
+        default_images = {
+            "MNF-STD-01": "/images/standart-menfez.svg",
+            "MNF-LNR-02": "/images/lineer-menfez.svg",
+            "MNF-KRS-03": "/images/kare-menfez.svg",
+            "MNF-YNL-04": "/images/yonlendirilebilir-menfez.svg",
+            "MNF-DRV-05": "/images/dekoratif-menfez.svg",
+        }
+        for code, image_path in default_images.items():
+            cur.execute(
+                "UPDATE products SET image_path = ? WHERE code = ? AND (image_path IS NULL OR image_path = '' OR image_path = '/images/placeholder.svg')",
+                (image_path, code),
+            )
 
     conn.commit()
     conn.close()
@@ -141,6 +172,11 @@ class Handler(BaseHTTPRequestHandler):
             ".html": "text/html; charset=utf-8",
             ".css": "text/css; charset=utf-8",
             ".js": "application/javascript; charset=utf-8",
+            ".svg": "image/svg+xml",
+            ".png": "image/png",
+            ".jpg": "image/jpeg",
+            ".jpeg": "image/jpeg",
+            ".webp": "image/webp",
         }.get(ext, "application/octet-stream")
         data = path.read_bytes()
         self.send_response(200)
