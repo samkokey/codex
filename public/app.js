@@ -27,7 +27,7 @@ const api = async (url, options = {}) => {
 const renderCart = () => {
   $('cartBody').innerHTML = state.cart
     .map(
-      (item, idx) => `<tr><td>${item.productName}</td><td>${item.type}</td><td>${item.color}</td><td>${item.width}x${item.height}</td><td>${item.quantity}</td><td><button data-rm="${idx}" class="ghost">Sil</button></td></tr>`
+      (item, idx) => `<tr><td>${item.productName}</td><td>${item.type}</td><td>${item.color}</td><td>${item.width}x${item.height}</td><td>${item.quantity}</td><td><button data-rm="${idx}" class="rounded-lg bg-slate-100 px-3 py-1.5 text-slate-700 hover:bg-slate-200">Sil</button></td></tr>`
     )
     .join('');
   document.querySelectorAll('[data-rm]').forEach((btn) =>
@@ -41,20 +41,20 @@ const renderCart = () => {
 const renderSellerProducts = () => {
   $('productGrid').innerHTML = state.products
     .map(
-      (p) => `<article class="card product-card">
-        <img src="${p.image}" alt="${p.name}" />
-        <h4>${p.name}</h4>
-        <div class="row">
+      (p) => `<article class="rounded-2xl bg-white p-4 shadow-soft">
+        <img src="${p.image}" alt="${p.name}" class="h-40 w-full rounded-xl bg-slate-50 object-cover" />
+        <h4 class="mt-3 text-base font-semibold text-slate-900">${p.name}</h4>
+        <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
           <select id="type-${p.id}">${p.types.map((x) => `<option>${x}</option>`).join('')}</select>
           <select id="color-${p.id}">${p.colors.map((x) => `<option>${x}</option>`).join('')}</select>
         </div>
-        <div class="row">
+        <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
           <input id="width-${p.id}" type="number" min="50" value="300" placeholder="En (mm)" />
           <input id="height-${p.id}" type="number" min="50" value="300" placeholder="Boy (mm)" />
         </div>
-        <div class="row">
+        <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
           <input id="qty-${p.id}" type="number" min="1" value="1" placeholder="Adet" />
-          <button data-add="${p.id}">Sepete Ekle</button>
+          <button data-add="${p.id}" class="rounded-xl bg-brand-500 px-3 py-2 font-semibold text-white hover:bg-brand-600">Sepete Ekle</button>
         </div>
       </article>`
     )
@@ -100,7 +100,7 @@ const renderAdminProducts = () => {
       <td contenteditable data-field="types" data-id="${p.id}">${p.types.join(', ')}</td>
       <td contenteditable data-field="colors" data-id="${p.id}">${p.colors.join(', ')}</td>
       <td contenteditable data-field="baseSizes" data-id="${p.id}">${p.baseSizes.join(', ')}</td>
-      <td><button data-save="${p.id}">Kaydet</button><button data-del="${p.id}" class="ghost">Sil</button></td>
+      <td><div class="flex gap-2"><button data-save="${p.id}" class="rounded-lg bg-brand-500 px-3 py-1.5 text-white hover:bg-brand-600">Kaydet</button><button data-del="${p.id}" class="rounded-lg bg-slate-100 px-3 py-1.5 text-slate-700 hover:bg-slate-200">Sil</button></div></td>
       </tr>`
     )
     .join('');

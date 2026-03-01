@@ -1,26 +1,11 @@
-:root {
-  --bg: #f4f7ff;
-  --card: #fff;
-  --primary: #245dff;
-  --text: #182032;
+.hidden { display: none !important; }
+[contenteditable='true'] {
+  min-width: 120px;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.45rem;
+  background: #f8fafc;
 }
-* { box-sizing: border-box; }
-body { margin: 0; font-family: Inter, Arial, sans-serif; background: linear-gradient(120deg, #edf2ff, #dbeafe); color: var(--text); }
-.container { max-width: 1200px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
-.card { background: var(--card); border-radius: 16px; box-shadow: 0 8px 24px rgba(36, 93, 255, .12); padding: 1rem; margin-bottom: 1rem; }
-.login { max-width: 430px; margin: 5rem auto; }
-input, button, textarea { width: 100%; padding: .65rem .75rem; border-radius: 10px; border: 1px solid #d1d5db; margin-bottom: .55rem; font: inherit; }
-button { border: none; background: var(--primary); color: #fff; cursor: pointer; }
-button.ghost { width: auto; background: #eef2ff; color: #1d4ed8; }
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
-.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: .9rem; margin-bottom: 1rem; }
-.product-card img { width: 100%; height: 140px; object-fit: cover; border-radius: 10px; background: #eef2ff; }
-.product-card h4 { margin: .5rem 0; }
-.product-card .row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; border-bottom: 1px solid #e5e7eb; padding: .5rem .3rem; vertical-align: top; }
-ul { padding-left: 1rem; }
-.admin-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .5rem; margin-bottom: .8rem; }
-.hidden { display: none; }
-.toast { position: fixed; right: 1rem; bottom: 1rem; background: #111827; color: #fff; padding: .7rem 1rem; border-radius: 10px; }
-@media (max-width: 760px) { .topbar { flex-direction: column; align-items: flex-start; } }
+[contenteditable='true']:focus {
+  outline: 2px solid #93c5fd;
+  background: #ffffff;
+}
