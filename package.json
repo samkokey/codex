@@ -1,0 +1,8 @@
+{
+  "name": "aluminyum-menfez-satis",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "python3 server.py"
+  }
+}
