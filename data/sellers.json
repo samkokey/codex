@@ -1,14 +1,23 @@
 [
   {
+    "id": "admin-001",
+    "companyName": "Sistem Yöneticisi",
+    "tcNo": "99999999990",
+    "password": "Admin123",
+    "role": "admin"
+  },
+  {
     "id": "satici-001",
     "companyName": "Örnek Menfez Bayi A.Ş.",
     "tcNo": "11111111110",
-    "password": "SaticiA123"
+    "password": "SaticiA123",
+    "role": "seller"
   },
   {
     "id": "satici-002",
     "companyName": "Anadolu Havalandırma Ltd.",
     "tcNo": "22222222220",
-    "password": "SaticiB123"
+    "password": "SaticiB123",
+    "role": "seller"
   }
 ]

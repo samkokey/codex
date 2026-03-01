@@ -1,11 +1,7 @@
-const state = {
-  token: null,
-  seller: null,
-  products: [],
-  lines: []
-};
+const state = { token: null, user: null, products: [], cart: [] };
 
 const $ = (id) => document.getElementById(id);
+const splitCsv = (value) => value.split(',').map((x) => x.trim()).filter(Boolean);
 
 const toast = (message) => {
   const el = $('toast');
@@ -24,118 +20,236 @@ const api = async (url, options = {}) => {
     }
   });
   const data = await res.json();
-  if (!res.ok) throw new Error(data.message || 'İşlem başarısız');
+  if (!res.ok) throw new Error(data.message || 'Hata');
   return data;
 };
 
-const renderSizes = () => {
-  const productId = $('productSelect').value;
-  const product = state.products.find((p) => p.id === productId);
-  $('sizeSelect').innerHTML = product.sizes.map((size) => `<option value="${size}">${size}</option>`).join('');
+const renderCart = () => {
+  $('cartBody').innerHTML = state.cart
+    .map(
+      (item, idx) => `<tr><td>${item.productName}</td><td>${item.type}</td><td>${item.color}</td><td>${item.width}x${item.height}</td><td>${item.quantity}</td><td><button data-rm="${idx}" class="ghost">Sil</button></td></tr>`
+    )
+    .join('');
+  document.querySelectorAll('[data-rm]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.cart.splice(Number(btn.dataset.rm), 1);
+      renderCart();
+    })
+  );
 };
 
-const renderLines = () => {
-  $('lineTableBody').innerHTML = state.lines
-    .map((line, idx) => `<tr><td>${line.productName}</td><td>${line.size}</td><td>${line.quantity}</td><td><button data-idx="${idx}" class="remove-btn">Sil</button></td></tr>`)
+const renderSellerProducts = () => {
+  $('productGrid').innerHTML = state.products
+    .map(
+      (p) => `<article class="card product-card">
+        <img src="${p.image}" alt="${p.name}" />
+        <h4>${p.name}</h4>
+        <div class="row">
+          <select id="type-${p.id}">${p.types.map((x) => `<option>${x}</option>`).join('')}</select>
+          <select id="color-${p.id}">${p.colors.map((x) => `<option>${x}</option>`).join('')}</select>
+        </div>
+        <div class="row">
+          <input id="width-${p.id}" type="number" min="50" value="300" placeholder="En (mm)" />
+          <input id="height-${p.id}" type="number" min="50" value="300" placeholder="Boy (mm)" />
+        </div>
+        <div class="row">
+          <input id="qty-${p.id}" type="number" min="1" value="1" placeholder="Adet" />
+          <button data-add="${p.id}">Sepete Ekle</button>
+        </div>
+      </article>`
+    )
     .join('');
 
-  document.querySelectorAll('.remove-btn').forEach((btn) => {
+  document.querySelectorAll('[data-add]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.lines.splice(Number(btn.dataset.idx), 1);
-      renderLines();
+      const product = state.products.find((p) => p.id === btn.dataset.add);
+      const line = {
+        productId: product.id,
+        productName: product.name,
+        type: $(`type-${product.id}`).value,
+        color: $(`color-${product.id}`).value,
+        width: Number($(`width-${product.id}`).value),
+        height: Number($(`height-${product.id}`).value),
+        quantity: Number($(`qty-${product.id}`).value)
+      };
+      if (line.width < 50 || line.height < 50 || line.quantity < 1) return toast('Ölçü/adet hatalı.');
+      state.cart.push(line);
+      renderCart();
+      toast('Ürün sepete eklendi.');
     });
   });
 };
 
-const renderOrders = async () => {
-  const { orders } = await api('/api/orders');
-  $('orderList').innerHTML = orders.length
+const renderMyOrders = async () => {
+  const { orders } = await api('/api/orders/my');
+  $('myOrders').innerHTML = orders.length
     ? orders
         .slice()
         .reverse()
-        .map((order) => `<li><strong>${order.id}</strong> - ${new Date(order.createdAt).toLocaleString('tr-TR')}<br/>Satır: ${order.items.length} | Not: ${order.note || '-'}</li>`)
+        .map((o) => `<li><b>${o.id}</b> - ${new Date(o.createdAt).toLocaleString('tr-TR')} • Satır: ${o.items.length}</li>`)
         .join('')
     : '<li>Henüz sipariş yok.</li>';
 };
 
-const loadPanel = async () => {
-  const { products } = await api('/api/products');
-  state.products = products;
+const renderAdminProducts = () => {
+  $('adminProducts').innerHTML = state.products
+    .map(
+      (p) => `<tr>
+      <td>${p.id}</td>
+      <td contenteditable data-field="name" data-id="${p.id}">${p.name}</td>
+      <td contenteditable data-field="types" data-id="${p.id}">${p.types.join(', ')}</td>
+      <td contenteditable data-field="colors" data-id="${p.id}">${p.colors.join(', ')}</td>
+      <td contenteditable data-field="baseSizes" data-id="${p.id}">${p.baseSizes.join(', ')}</td>
+      <td><button data-save="${p.id}">Kaydet</button><button data-del="${p.id}" class="ghost">Sil</button></td>
+      </tr>`
+    )
+    .join('');
 
-  $('productSelect').innerHTML = products.map((p) => `<option value="${p.id}">${p.name}</option>`).join('');
-  renderSizes();
-  renderLines();
-  await renderOrders();
+  document.querySelectorAll('[data-save]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.save;
+      const getCell = (field) => document.querySelector(`[data-field="${field}"][data-id="${id}"]`).textContent;
+      try {
+        await api(`/api/admin/products/${id}`, {
+          method: 'PUT',
+          body: JSON.stringify({
+            name: getCell('name').trim(),
+            types: splitCsv(getCell('types')),
+            colors: splitCsv(getCell('colors')),
+            baseSizes: splitCsv(getCell('baseSizes'))
+          })
+        });
+        await loadAdmin();
+        toast('Ürün güncellendi.');
+      } catch (error) {
+        toast(error.message);
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-del]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await api(`/api/admin/products/${btn.dataset.del}`, { method: 'DELETE' });
+        await loadAdmin();
+        toast('Ürün silindi.');
+      } catch (error) {
+        toast(error.message);
+      }
+    });
+  });
 };
 
-$('loginForm').addEventListener('submit', async (event) => {
-  event.preventDefault();
+const loadSeller = async () => {
+  const { products } = await api('/api/products');
+  state.products = products;
+  renderSellerProducts();
+  renderCart();
+  await renderMyOrders();
+};
+
+const loadAdmin = async () => {
+  const [{ products }, { sellerStats }, { orders }] = await Promise.all([
+    api('/api/products'),
+    api('/api/admin/dashboard'),
+    api('/api/admin/orders')
+  ]);
+  state.products = products;
+
+  $('statsBody').innerHTML = sellerStats
+    .map((s) => `<tr><td>${s.companyName}</td><td>${s.totalOrders}</td><td>${s.totalLineCount}</td><td>${s.totalQuantity}</td></tr>`)
+    .join('');
+
+  $('allOrders').innerHTML = orders.length
+    ? orders
+        .slice()
+        .reverse()
+        .map((o) => `<li><b>${o.id}</b> • ${o.sellerName} • ${new Date(o.createdAt).toLocaleString('tr-TR')} • Satır ${o.items.length}</li>`)
+        .join('')
+    : '<li>Sipariş bulunmuyor.</li>';
+
+  renderAdminProducts();
+};
+
+$('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
   try {
-    const { token, seller } = await api('/api/login', {
+    const { token, user } = await api('/api/login', {
       method: 'POST',
       body: JSON.stringify({ tcNo: $('tcNo').value.trim(), password: $('password').value.trim() })
     });
-
     state.token = token;
-    state.seller = seller;
-    $('sellerInfo').textContent = `${seller.companyName} (${seller.tcNo})`;
+    state.user = user;
     $('loginCard').classList.add('hidden');
-    $('panel').classList.remove('hidden');
-    await loadPanel();
-    toast('Giriş başarılı');
+
+    if (user.role === 'admin') {
+      $('adminPanel').classList.remove('hidden');
+      $('adminInfo').textContent = `${user.companyName} (${user.tcNo})`;
+      await loadAdmin();
+    } else {
+      $('sellerPanel').classList.remove('hidden');
+      $('sellerInfo').textContent = `${user.companyName} (${user.tcNo})`;
+      await loadSeller();
+    }
+    toast('Giriş başarılı.');
   } catch (error) {
     toast(error.message);
   }
 });
 
-$('productSelect').addEventListener('change', renderSizes);
-
-$('addLineBtn').addEventListener('click', () => {
-  const product = state.products.find((p) => p.id === $('productSelect').value);
-  const line = {
-    productId: product.id,
-    productName: product.name,
-    size: $('sizeSelect').value,
-    quantity: Number($('qtyInput').value)
-  };
-
-  if (!Number.isInteger(line.quantity) || line.quantity < 1) {
-    toast('Geçerli bir adet girin.');
-    return;
-  }
-
-  state.lines.push(line);
-  renderLines();
-});
-
-$('submitOrderBtn').addEventListener('click', async () => {
-  if (state.lines.length === 0) {
-    toast('En az bir satır ekleyin.');
-    return;
-  }
-
+$('submitOrder').addEventListener('click', async () => {
+  if (!state.cart.length) return toast('Sepet boş.');
   try {
     await api('/api/orders', {
       method: 'POST',
-      body: JSON.stringify({ items: state.lines.map(({ productId, size, quantity }) => ({ productId, size, quantity })), note: $('orderNote').value.trim() })
+      body: JSON.stringify({
+        items: state.cart.map(({ productId, type, color, width, height, quantity }) => ({ productId, type, color, width, height, quantity })),
+        note: $('orderNote').value.trim()
+      })
     });
-    state.lines = [];
+    state.cart = [];
     $('orderNote').value = '';
-    renderLines();
-    await renderOrders();
-    toast('Sipariş kaydedildi');
+    renderCart();
+    await renderMyOrders();
+    toast('Sipariş gönderildi.');
   } catch (error) {
     toast(error.message);
   }
 });
 
-$('logoutBtn').addEventListener('click', () => {
+$('productForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    await api('/api/admin/products', {
+      method: 'POST',
+      body: JSON.stringify({
+        id: $('pId').value.trim() || undefined,
+        name: $('pName').value.trim(),
+        types: splitCsv($('pTypes').value),
+        colors: splitCsv($('pColors').value),
+        baseSizes: splitCsv($('pSizes').value),
+        image: $('pImage').value.trim() || '/images/kare-menfez.svg'
+      })
+    });
+    $('productForm').reset();
+    await loadAdmin();
+    toast('Ürün eklendi.');
+  } catch (error) {
+    toast(error.message);
+  }
+});
+
+const logout = () => {
   state.token = null;
-  state.seller = null;
-  state.lines = [];
-  $('panel').classList.add('hidden');
+  state.user = null;
+  state.products = [];
+  state.cart = [];
+  $('sellerPanel').classList.add('hidden');
+  $('adminPanel').classList.add('hidden');
   $('loginCard').classList.remove('hidden');
   $('tcNo').value = '';
   $('password').value = '';
-  toast('Çıkış yapıldı');
-});
+};
+
+$('logoutSeller').addEventListener('click', logout);
+$('logoutAdmin').addEventListener('click', logout);

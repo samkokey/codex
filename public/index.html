@@ -3,66 +3,87 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alüminyum Menfez Sipariş Sistemi</title>
+    <title>Menfez B2B Sipariş</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <main class="app-shell">
-      <section id="loginCard" class="card login-card">
-        <h1>Satıcı Giriş</h1>
-        <p>TC kimlik numarası ve şifre ile giriş yapın.</p>
+    <main class="container">
+      <section id="loginCard" class="card login">
+        <h1>Menfez B2B Sistem</h1>
+        <p>Satıcı veya admin olarak giriş yapın.</p>
         <form id="loginForm">
-          <label>TC No
-            <input id="tcNo" maxlength="11" required />
-          </label>
-          <label>Şifre
-            <input id="password" type="password" required />
-          </label>
-          <button type="submit">Giriş Yap</button>
+          <input id="tcNo" placeholder="TC No" maxlength="11" required />
+          <input id="password" type="password" placeholder="Şifre" required />
+          <button type="submit">Giriş</button>
         </form>
-        <small>Örnek hesaplar: 11111111110 / SaticiA123</small>
+        <small>Satıcı: 11111111110 / SaticiA123 • Admin: 99999999990 / Admin123</small>
       </section>
 
-      <section id="panel" class="card hidden">
-        <header class="panel-header">
-          <div>
-            <h2>Toplu Sipariş Paneli</h2>
-            <p id="sellerInfo"></p>
-          </div>
-          <button id="logoutBtn" class="ghost">Çıkış</button>
-        </header>
-
-        <div class="grid">
-          <div>
-            <h3>Ürün Seçimi</h3>
-            <div class="line">
-              <select id="productSelect"></select>
-              <select id="sizeSelect"></select>
-              <input id="qtyInput" type="number" min="1" value="1" />
-              <button id="addLineBtn">Satır Ekle</button>
-            </div>
-            <textarea id="orderNote" placeholder="Sipariş notu (opsiyonel)"></textarea>
-          </div>
-
-          <div>
-            <h3>Sipariş Satırları</h3>
-            <table>
-              <thead>
-                <tr><th>Ürün</th><th>Ölçü</th><th>Adet</th><th></th></tr>
-              </thead>
-              <tbody id="lineTableBody"></tbody>
-            </table>
-            <button id="submitOrderBtn" class="primary">Siparişi Kaydet</button>
-          </div>
+      <section id="sellerPanel" class="hidden">
+        <div class="topbar card">
+          <h2>Satıcı Paneli</h2>
+          <div id="sellerInfo"></div>
+          <button id="logoutSeller" class="ghost">Çıkış</button>
         </div>
 
-        <h3>Geçmiş Siparişlerim</h3>
-        <ul id="orderList" class="order-list"></ul>
+        <div id="productGrid" class="product-grid"></div>
+
+        <section class="card">
+          <h3>Sepet</h3>
+          <table>
+            <thead><tr><th>Ürün</th><th>Tür</th><th>Renk</th><th>EnxBoy (mm)</th><th>Adet</th><th></th></tr></thead>
+            <tbody id="cartBody"></tbody>
+          </table>
+          <textarea id="orderNote" placeholder="Sipariş notu"></textarea>
+          <button id="submitOrder">Siparişi Gönder</button>
+        </section>
+
+        <section class="card">
+          <h3>Önceki Siparişlerim</h3>
+          <ul id="myOrders"></ul>
+        </section>
+      </section>
+
+      <section id="adminPanel" class="hidden">
+        <div class="topbar card">
+          <h2>Admin Paneli</h2>
+          <div id="adminInfo"></div>
+          <button id="logoutAdmin" class="ghost">Çıkış</button>
+        </div>
+
+        <section class="card">
+          <h3>Üye Sipariş Özeti</h3>
+          <table>
+            <thead><tr><th>Üye</th><th>Sipariş</th><th>Satır</th><th>Toplam Adet</th></tr></thead>
+            <tbody id="statsBody"></tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <h3>Ürün Yönetimi (Ekle / Düzenle / Sil)</h3>
+          <form id="productForm" class="admin-form">
+            <input id="pId" placeholder="ID (boşsa otomatik)" />
+            <input id="pName" placeholder="Ürün adı" required />
+            <input id="pTypes" placeholder="Türler (virgüllü)" />
+            <input id="pColors" placeholder="Renkler (virgüllü)" />
+            <input id="pSizes" placeholder="Standart ölçüler (virgüllü)" />
+            <input id="pImage" placeholder="Görsel URL (/images/...)" />
+            <button type="submit">Yeni Ürün Ekle</button>
+          </form>
+          <table>
+            <thead><tr><th>ID</th><th>Ürün</th><th>Türler</th><th>Renkler</th><th>Ölçüler</th><th>İşlem</th></tr></thead>
+            <tbody id="adminProducts"></tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <h3>Tüm Siparişler</h3>
+          <ul id="allOrders"></ul>
+        </section>
       </section>
 
       <div id="toast" class="toast hidden"></div>
     </main>
-
     <script src="/app.js"></script>
   </body>
 </html>

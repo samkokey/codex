@@ -2,16 +2,25 @@
   {
     "id": "MNZ-KL-01",
     "name": "Kare Lineer Menfez",
-    "sizes": ["200x200", "300x300", "400x400", "600x600"]
+    "baseSizes": ["200x200", "300x300", "400x400", "600x600"],
+    "types": ["Tek Yön", "Çift Yön", "Damperli"],
+    "colors": ["Ral 9016 Beyaz", "Ral 9005 Siyah", "Antrasit"],
+    "image": "/images/kare-menfez.svg"
   },
   {
     "id": "MNZ-SL-02",
     "name": "Slot Menfez",
-    "sizes": ["500x50", "800x50", "1000x75", "1200x100"]
+    "baseSizes": ["500x50", "800x50", "1000x75", "1200x100"],
+    "types": ["1 Slot", "2 Slot", "4 Slot"],
+    "colors": ["Ral 9016 Beyaz", "Ral 9005 Siyah", "Gri"],
+    "image": "/images/slot-menfez.svg"
   },
   {
     "id": "MNZ-YU-03",
     "name": "Yuvarlak Menfez",
-    "sizes": ["Ø100", "Ø125", "Ø160", "Ø200"]
+    "baseSizes": ["Ø100", "Ø125", "Ø160", "Ø200"],
+    "types": ["Standart", "Panjurlu", "Filtreli"],
+    "colors": ["Ral 9016 Beyaz", "Metalik"],
+    "image": "/images/yuvarlak-menfez.svg"
   }
 ]

@@ -1,29 +1,35 @@
-# Alüminyum Menfez B2B Sipariş Sistemi (Node.js)
+# Alüminyum Menfez B2B Sipariş ve Admin Sistemi
 
-Satıcıların TC no + şifre ile giriş yaparak toplu sipariş girebildiği modern ve hızlı bir web uygulaması.
+Node.js ile geliştirilmiş, satıcıların menfezleri kart görünümünde görsellerle seçip **sepete ekleyerek** sipariş verdiği; adminin ise ürünleri ve siparişleri yönettiği hızlı sistem.
 
 ## Özellikler
-- Satıcı bazlı giriş (her satıcı farklı bilgilerle)
-- Ürün + ölçü listesi üzerinden satır bazlı toplu sipariş oluşturma
-- Siparişlerin sistemde kayıt altına alınması (`data/orders.json`)
-- Satıcıya özel sipariş geçmişi görüntüleme
-- Hafif, bağımlılıksız Node.js HTTP sunucusu
+- TC no + şifre ile giriş
+- Rol bazlı panel: **Satıcı** ve **Admin**
+- Menfez ürünleri kart tasarım + görsel
+- Siparişi sepetten oluşturma
+- Satıcı özelleştirme alanları: **renk, menfez türü, en, boy, adet**
+- Admin paneli:
+  - Tüm siparişler
+  - Ürün ekle / düzenle / sil
+  - Hangi üyenin ne kadar sipariş verdiği (adet/satır/sipariş sayısı)
 
-## Kurulum
+## Giriş Bilgileri
+- Admin: `99999999990 / Admin123`
+- Satıcı 1: `11111111110 / SaticiA123`
+- Satıcı 2: `22222222220 / SaticiB123`
+
+## Çalıştırma
 ```bash
 npm install
 npm start
 ```
 
-Ardından: `http://localhost:3000`
+## Dosya Yapısı
+- `src/server.js`: API ve sunucu
+- `public/*`: frontend ekranları
+- `public/images/*`: menfez görselleri
+- `data/sellers.json`: kullanıcılar (admin/satıcı)
+- `data/products.json`: ürünler
+- `data/orders.json`: sipariş kayıtları
 
-## Örnek kullanıcılar
-- `11111111110 / SaticiA123`
-- `22222222220 / SaticiB123`
-
-## Veri dosyaları
-- Satıcılar: `data/sellers.json`
-- Ürünler: `data/products.json`
-- Siparişler: `data/orders.json`
-
-> Canlı kullanım öncesi şifreleme, veritabanı, rol/yetki, hız limiti ve loglama eklenmelidir.
+> Not: Üretim ortamında şifreleme, JWT, rate-limit, veritabanı ve audit log eklenmelidir.
