@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alüminyum Menfez Sipariş Sistemi</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="loginCard" class="card login-card">
+        <h1>Satıcı Giriş</h1>
+        <p>TC kimlik numarası ve şifre ile giriş yapın.</p>
+        <form id="loginForm">
+          <label>TC No
+            <input id="tcNo" maxlength="11" required />
+          </label>
+          <label>Şifre
+            <input id="password" type="password" required />
+          </label>
+          <button type="submit">Giriş Yap</button>
+        </form>
+        <small>Örnek hesaplar: 11111111110 / SaticiA123</small>
+      </section>
+
+      <section id="panel" class="card hidden">
+        <header class="panel-header">
+          <div>
+            <h2>Toplu Sipariş Paneli</h2>
+            <p id="sellerInfo"></p>
+          </div>
+          <button id="logoutBtn" class="ghost">Çıkış</button>
+        </header>
+
+        <div class="grid">
+          <div>
+            <h3>Ürün Seçimi</h3>
+            <div class="line">
+              <select id="productSelect"></select>
+              <select id="sizeSelect"></select>
+              <input id="qtyInput" type="number" min="1" value="1" />
+              <button id="addLineBtn">Satır Ekle</button>
+            </div>
+            <textarea id="orderNote" placeholder="Sipariş notu (opsiyonel)"></textarea>
+          </div>
+
+          <div>
+            <h3>Sipariş Satırları</h3>
+            <table>
+              <thead>
+                <tr><th>Ürün</th><th>Ölçü</th><th>Adet</th><th></th></tr>
+              </thead>
+              <tbody id="lineTableBody"></tbody>
+            </table>
+            <button id="submitOrderBtn" class="primary">Siparişi Kaydet</button>
+          </div>
+        </div>
+
+        <h3>Geçmiş Siparişlerim</h3>
+        <ul id="orderList" class="order-list"></ul>
+      </section>
+
+      <div id="toast" class="toast hidden"></div>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
