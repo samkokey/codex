@@ -3,33 +3,53 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alüminyum Menfez Sipariş Portalı</title>
+    <title>Alüminyum Menfez B2B Sipariş Portalı</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <main class="container">
-      <section id="loginCard" class="card">
-        <h1>Alüminyum Menfez Satıcı Paneli</h1>
-        <p>TC No ve şifre ile giriş yapın.</p>
-        <form id="loginForm">
-          <label>TC No <input id="tcNo" maxlength="11" required /></label>
-          <label>Şifre <input id="password" type="password" required /></label>
-          <button type="submit">Giriş Yap</button>
-        </form>
-        <small class="hint">Demo satıcı: 11111111110 / Satici#2026</small>
+      <section id="loginCard" class="auth-shell">
+        <div class="auth-brand card">
+          <p class="eyebrow">B2B E-Ticaret Portalı</p>
+          <h1>Alüminyum Menfez Toptan Sipariş Sistemi</h1>
+          <p>
+            Satıcılar için optimize edilmiş hızlı sipariş altyapısı: ürün seçin,
+            ölçüleri girin, tek ekrandan toplu siparişi tamamlayın.
+          </p>
+          <div class="feature-list">
+            <span>⚡ Hızlı Sipariş Girişi</span>
+            <span>📦 Satıcı Bazlı Takip</span>
+            <span>📐 Ölçü Kontrollü Kalemler</span>
+          </div>
+        </div>
+
+        <div class="card auth-form-card">
+          <h2>Satıcı Girişi</h2>
+          <p>Size tanımlanan TC No ve şifre ile giriş yapın.</p>
+          <form id="loginForm">
+            <label>TC No <input id="tcNo" maxlength="11" required /></label>
+            <label>Şifre <input id="password" type="password" required /></label>
+            <button type="submit">Panele Giriş Yap</button>
+          </form>
+          <small class="hint">Demo satıcı: 11111111110 / Satici#2026</small>
+        </div>
       </section>
 
       <section id="dashboard" class="hidden">
         <header class="topbar card">
           <div>
+            <p class="eyebrow">Sipariş Yönetim Paneli</p>
             <h2 id="sellerName"></h2>
-            <p>Toplu sipariş giriş ekranı</p>
+            <p>Toplu siparişlerinizi e-ticaret akışında yönetin.</p>
           </div>
           <button id="logoutBtn" class="ghost">Çıkış</button>
         </header>
 
         <section class="card">
-          <h3>Yeni Sipariş Oluştur</h3>
+          <div class="section-head">
+            <h3>Yeni Sipariş Oluştur</h3>
+            <span class="badge">Toplu Sipariş</span>
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -52,7 +72,10 @@
         </section>
 
         <section class="card">
-          <h3>Önceki Siparişlerim</h3>
+          <div class="section-head">
+            <h3>Önceki Siparişlerim</h3>
+            <span class="badge soft">Geçmiş</span>
+          </div>
           <ul id="orderList" class="order-list"></ul>
         </section>
       </section>
