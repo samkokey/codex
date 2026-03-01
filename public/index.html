@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alüminyum Menfez Sipariş Portalı</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section id="loginCard" class="card">
+        <h1>Alüminyum Menfez Satıcı Paneli</h1>
+        <p>TC No ve şifre ile giriş yapın.</p>
+        <form id="loginForm">
+          <label>TC No <input id="tcNo" maxlength="11" required /></label>
+          <label>Şifre <input id="password" type="password" required /></label>
+          <button type="submit">Giriş Yap</button>
+        </form>
+        <small class="hint">Demo satıcı: 11111111110 / Satici#2026</small>
+      </section>
+
+      <section id="dashboard" class="hidden">
+        <header class="topbar card">
+          <div>
+            <h2 id="sellerName"></h2>
+            <p>Toplu sipariş giriş ekranı</p>
+          </div>
+          <button id="logoutBtn" class="ghost">Çıkış</button>
+        </header>
+
+        <section class="card">
+          <h3>Yeni Sipariş Oluştur</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ürün</th>
+                  <th>Genişlik (mm)</th>
+                  <th>Yükseklik (mm)</th>
+                  <th>Adet</th>
+                  <th>Not</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="orderBody"></tbody>
+            </table>
+          </div>
+          <div class="actions">
+            <button id="addRowBtn" class="ghost">+ Satır Ekle</button>
+            <button id="submitOrderBtn">Siparişi Kaydet</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Önceki Siparişlerim</h3>
+          <ul id="orderList" class="order-list"></ul>
+        </section>
+      </section>
+    </main>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
