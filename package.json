@@ -1,0 +1,12 @@
+{
+  "name": "aluminyum-menfez-b2b",
+  "version": "1.0.0",
+  "description": "Alüminyum menfez B2B toplu sipariş sistemi",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "check": "node --check src/server.js"
+  },
+  "license": "MIT"
+}

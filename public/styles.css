@@ -1,0 +1,11 @@
+.hidden { display: none !important; }
+[contenteditable='true'] {
+  min-width: 120px;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.45rem;
+  background: #f8fafc;
+}
+[contenteditable='true']:focus {
+  outline: 2px solid #93c5fd;
+  background: #ffffff;
+}

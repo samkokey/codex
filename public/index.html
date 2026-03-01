@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menfez B2B Sipariş</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#eef4ff',
+                100: '#d9e7ff',
+                500: '#2f63ff',
+                600: '#2454e6',
+                700: '#1f45bf'
+              }
+            },
+            boxShadow: {
+              soft: '0 12px 30px rgba(47, 99, 255, 0.18)'
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 text-slate-800">
+    <main class="mx-auto w-full max-w-7xl px-4 py-6 md:py-10">
+      <section id="loginCard" class="mx-auto mt-16 w-full max-w-md rounded-2xl bg-white p-6 shadow-soft md:p-8">
+        <div class="mb-5">
+          <h1 class="text-2xl font-bold tracking-tight text-slate-900">Menfez B2B Sistem</h1>
+          <p class="mt-1 text-sm text-slate-500">Satıcı veya admin olarak giriş yapın.</p>
+        </div>
+        <form id="loginForm" class="space-y-3">
+          <input id="tcNo" placeholder="TC No" maxlength="11" required class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 outline-none ring-brand-100 transition focus:border-brand-500 focus:ring" />
+          <input id="password" type="password" placeholder="Şifre" required class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 outline-none ring-brand-100 transition focus:border-brand-500 focus:ring" />
+          <button type="submit" class="w-full rounded-xl bg-brand-500 px-4 py-2.5 font-semibold text-white transition hover:bg-brand-600">Giriş</button>
+        </form>
+        <small class="mt-4 block text-xs text-slate-500">Satıcı: 11111111110 / SaticiA123 • Admin: 99999999990 / Admin123</small>
+      </section>
+
+      <section id="sellerPanel" class="hidden space-y-4">
+        <div class="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-soft md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 class="text-xl font-bold">Satıcı Paneli</h2>
+            <div id="sellerInfo" class="text-sm text-slate-500"></div>
+          </div>
+          <button id="logoutSeller" class="rounded-xl bg-slate-100 px-4 py-2 font-medium text-slate-700 transition hover:bg-slate-200">Çıkış</button>
+        </div>
+
+        <div id="productGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+
+        <section class="rounded-2xl bg-white p-4 shadow-soft">
+          <h3 class="mb-3 text-lg font-semibold">Sepet</h3>
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-sm">
+              <thead class="bg-slate-50 text-left text-slate-600"><tr><th class="px-3 py-2">Ürün</th><th class="px-3 py-2">Tür</th><th class="px-3 py-2">Renk</th><th class="px-3 py-2">EnxBoy (mm)</th><th class="px-3 py-2">Adet</th><th class="px-3 py-2"></th></tr></thead>
+              <tbody id="cartBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+          <textarea id="orderNote" placeholder="Sipariş notu" class="mt-3 w-full rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-brand-500 focus:ring"></textarea>
+          <button id="submitOrder" class="mt-3 rounded-xl bg-brand-500 px-4 py-2.5 font-semibold text-white transition hover:bg-brand-600">Siparişi Gönder</button>
+        </section>
+
+        <section class="rounded-2xl bg-white p-4 shadow-soft">
+          <h3 class="mb-2 text-lg font-semibold">Önceki Siparişlerim</h3>
+          <ul id="myOrders" class="list-disc space-y-1 pl-5 text-sm text-slate-700"></ul>
+        </section>
+      </section>
+
+      <section id="adminPanel" class="hidden space-y-4">
+        <div class="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-soft md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 class="text-xl font-bold">Admin Paneli</h2>
+            <div id="adminInfo" class="text-sm text-slate-500"></div>
+          </div>
+          <button id="logoutAdmin" class="rounded-xl bg-slate-100 px-4 py-2 font-medium text-slate-700 transition hover:bg-slate-200">Çıkış</button>
+        </div>
+
+        <section class="rounded-2xl bg-white p-4 shadow-soft">
+          <h3 class="mb-3 text-lg font-semibold">Üye Sipariş Özeti</h3>
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-sm">
+              <thead class="bg-slate-50 text-left text-slate-600"><tr><th class="px-3 py-2">Üye</th><th class="px-3 py-2">Sipariş</th><th class="px-3 py-2">Satır</th><th class="px-3 py-2">Toplam Adet</th></tr></thead>
+              <tbody id="statsBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="rounded-2xl bg-white p-4 shadow-soft">
+          <h3 class="mb-3 text-lg font-semibold">Ürün Yönetimi (Ekle / Düzenle / Sil)</h3>
+          <form id="productForm" class="mb-4 grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">
+            <input id="pId" placeholder="ID (boşsa otomatik)" class="rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-brand-500 focus:ring" />
+            <input id="pName" placeholder="Ürün adı" required class="rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-brand-500 focus:ring" />
+            <input id="pTypes" placeholder="Türler (virgüllü)" class="rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-brand-500 focus:ring" />
+            <input id="pColors" placeholder="Renkler (virgüllü)" class="rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-brand-500 focus:ring" />
+            <input id="pSizes" placeholder="Standart ölçüler (virgüllü)" class="rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-brand-500 focus:ring" />
+            <input id="pImage" placeholder="Görsel URL (/images/...)" class="rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-brand-500 focus:ring" />
+            <button type="submit" class="rounded-xl bg-brand-500 px-4 py-2.5 font-semibold text-white transition hover:bg-brand-600">Yeni Ürün Ekle</button>
+          </form>
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-sm">
+              <thead class="bg-slate-50 text-left text-slate-600"><tr><th class="px-3 py-2">ID</th><th class="px-3 py-2">Ürün</th><th class="px-3 py-2">Türler</th><th class="px-3 py-2">Renkler</th><th class="px-3 py-2">Ölçüler</th><th class="px-3 py-2">İşlem</th></tr></thead>
+              <tbody id="adminProducts" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="rounded-2xl bg-white p-4 shadow-soft">
+          <h3 class="mb-2 text-lg font-semibold">Tüm Siparişler</h3>
+          <ul id="allOrders" class="list-disc space-y-1 pl-5 text-sm text-slate-700"></ul>
+        </section>
+      </section>
+
+      <div id="toast" class="fixed bottom-4 right-4 hidden rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-lg"></div>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
